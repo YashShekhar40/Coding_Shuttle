@@ -7,25 +7,23 @@ import org.springframework.stereotype.Component;
 import org.springframework.stereotype.Service;
 
 //@Component
-@Service
+
 public class PaymentService {
     public void pay()
     {
         System.out.println("Paying....");
     }
 
-    @PostConstruct
+
     public void afterIntia()
     {
         System.out.println("Before Paying.....");
-
     }
 
-    @PreDestroy
+
     public void beforeDestr()
     {
         System.out.println("After Payment is done!!!");
-
     }
 
 }

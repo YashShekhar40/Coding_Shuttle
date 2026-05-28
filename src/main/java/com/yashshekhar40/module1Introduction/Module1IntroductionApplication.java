@@ -1,16 +1,28 @@
 package com.yashshekhar40.module1Introduction;
 
+import com.yashshekhar40.module1Introduction.impl.EmailNotificationService;
+import com.yashshekhar40.module1Introduction.impl.SmsNotificationService;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 import org.springframework.stereotype.Component;
 
+import java.util.HashMap;
+import java.util.Map;
+
 @SpringBootApplication
 public class Module1IntroductionApplication implements CommandLineRunner {
 
+//	@Autowired
+//	final NotificationService notificationServiceObj;
+//
+//	public Module1IntroductionApplication(NotificationService notificationServiceObj) {
+//		this.notificationServiceObj = notificationServiceObj; //Constructor DI //// Prefered
+//	}
 	@Autowired
-	PaymentService paymentServiceObj = null;
+	Map<String, NotificationService> notificationServiceMap = new HashMap<>();
 
 	public static void main(String args[])
 	{
@@ -19,6 +31,14 @@ public class Module1IntroductionApplication implements CommandLineRunner {
 
 	@Override
 	public void run(String... args) throws Exception {
-		paymentServiceObj.pay();
+//		notificationServiceObj = new SmsNotificationService();
+//		notificationServiceObj.send("hello");
+
+		for (var notificationService: notificationServiceMap.entrySet())
+		{
+			System.out.println("heheh");
+			System.out.println(notificationService.getKey());
+			notificationService.getValue().send("Hello");
+		}
 	}
 }

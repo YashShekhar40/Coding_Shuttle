@@ -9,7 +9,6 @@ public class AppConfig {
     @Bean
     PaymentService paymentService()
     {
-        //More Logic
         return new PaymentService();
     }
 }
